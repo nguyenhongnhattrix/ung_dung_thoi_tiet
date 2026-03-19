@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:background="@drawable/bg_weather">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingBottom="30dp">
+
+        <!-- ICON THỜI TIẾT -->
+        <com.airbnb.lottie.LottieAnimationView
+            android:id="@+id/iconWeather"
+            android:layout_width="200dp"
+            android:layout_height="200dp"
+            android:layout_marginTop="30dp"
+            android:layout_gravity="center"
+            app:lottie_autoPlay="true"
+            app:lottie_loop="true"
+            app:lottie_rawRes="@raw/sunny" />
+
+        <!-- NHIỆT ĐỘ -->
+        <TextView
+            android:id="@+id/txtTemp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="--°C"
+            android:textColor="#FFFFFF"
+            android:textSize="60sp"
+            android:textStyle="bold"
+            android:layout_gravity="center" />
+
+        <!-- TRẠNG THÁI -->
+        <TextView
+            android:id="@+id/txtStatus"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Loading..."
+            android:textColor="#FFFFFF"
+            android:textSize="22sp"
+            android:layout_marginTop="5dp"
+            android:layout_gravity="center" />
+
+        <!-- TÊN THÀNH PHỐ -->
+        <TextView
+            android:id="@+id/txtCity"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Viet Nam"
+            android:textColor="#EEEEEE"
+            android:textSize="18sp"
+            android:layout_marginTop="5dp"
+            android:layout_gravity="center" />
+
+        <!-- Ô TÌM KIẾM -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/layoutSearch"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Nhập tên thành phố..."
+            android:layout_marginHorizontal="25dp"
+            android:layout_marginTop="30dp"
+            android:backgroundTint="#FFFFFF"
+            app:boxStrokeWidth="1dp"
+            app:boxStrokeColor="#FFFFFF">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/edtCity"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="textCapWords"
+                android:textColor="#000000"/>
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- NÚT LẤY THỜI TIẾT -->
+        <Button
+            android:id="@+id/btnGetWeather"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Lấy thời tiết"
+            android:backgroundTint="#2196F3"
+            android:textColor="#FFFFFF"
+            android:layout_marginTop="15dp"
+            android:layout_gravity="center" />
+
+        <!-- DỰ BÁO 3 NGÀY TỚI -->
+        <TextView
+            android:id="@+id/txtForecast"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Dự báo thời tiết sẽ hiển thị ở đây"
+            android:textColor="#FFFFFF"
+            android:textSize="18sp"
+            android:padding="12dp"
+            android:gravity="center"
+            android:layout_marginTop="20dp" />
+
+        <!-- BIỂU ĐỒ -->
+        <com.github.mikephil.charting.charts.BarChart
+            android:id="@+id/barChart"
+            android:layout_width="match_parent"
+            android:layout_height="250dp"
+            android:layout_marginTop="15dp"
+            android:paddingHorizontal="10dp"/>
+
+    </LinearLayout>
+
+</ScrollView>
